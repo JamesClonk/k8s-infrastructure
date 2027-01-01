@@ -1,0 +1,49 @@
+#@ load("@ytt:data", "data")
+#@ load("_ytt.lib.yaml", "labels")
+
+---
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: allow-envoy-oidc
+  namespace: dex
+  labels: #@ labels()
+spec:
+  from:
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+    namespace: backman
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+    namespace: cf-env
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+    namespace: grafana
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+    namespace: headlamp
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+    namespace: home-info
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+    namespace: irvisualizer
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+    namespace: jcio
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+    namespace: kaizagaden
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+    namespace: pgweb
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+    namespace: prometheus
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+    namespace: resume
+  to:
+  - group: ""
+    kind: Service
+    name: dex

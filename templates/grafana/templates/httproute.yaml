@@ -47,6 +47,12 @@ spec:
   oidc:
     provider:
       issuer: https://dex.{{{ .environment.domain }}}/dex
+      authorizationEndpoint: https://dex.{{{ .environment.domain }}}/dex/auth
+      tokenEndpoint: http://dex.dex.svc.cluster.local:5556/dex/token
+      backendRefs:
+      - name: dex
+        namespace: dex
+        port: 5556
     clientID: envoy-gateway
     clientSecret:
       name: grafana-oidc-client-secret
