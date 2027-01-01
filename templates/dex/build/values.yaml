@@ -1,5 +1,11 @@
 ingress:
   enabled: false
+httpRoute:
+  enabled: false
+
+# TODO: workaround, remove later
+image:
+  tag: "v2.46.1"
 
 env:
   name: TZ
