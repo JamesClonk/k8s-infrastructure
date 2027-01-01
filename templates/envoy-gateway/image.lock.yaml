@@ -2,6 +2,6 @@ apiVersion: kbld.k14s.io/v1alpha1
 kind: Config
 minimumRequiredVersion: 0.32.0
 overrides:
-- image: envoyproxy/gateway:v1.8.6
-  newImage: index.docker.io/envoyproxy/gateway@sha256:e0ac5854da3ecc425c7ae04c72820e0d01544e2ebd80d5e602a4e328f55220fb
+- image: envoyproxy/gateway:v1.9.5
+  newImage: index.docker.io/envoyproxy/gateway@sha256:95b174bb15f9bcceb2e2f900fca64be3ff7bf8fc3cdf400df4e682bb42254f1f
   preresolved: true
